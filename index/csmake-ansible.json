@@ -1,0 +1,13 @@
+{
+  "name": "csmake-ansible",
+  "description": "Ansible playbook and role execution for csmake",
+  "provides_modules": ["Ansible", "AnsiblePlaybook"],
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/devops-csmake/csmake-ansible/releases/download/v1.0.0/csmake-ansible-1.0.0.csm",
+      "sha256": "",
+      "dependencies": {}
+    }
+  },
+  "latest": "1.0.0"
+}

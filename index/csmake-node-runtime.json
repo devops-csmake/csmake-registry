@@ -1,0 +1,13 @@
+{
+  "name": "csmake-node-runtime",
+  "description": "Pure-Python library for locating and invoking a Node.js interpreter",
+  "provides_modules": [],
+  "versions": {
+    "1.0.0": {
+      "url": "https://github.com/devops-csmake/csmake-node-runtime/releases/download/v1.0.0/csmake-node-runtime-1.0.0.csm",
+      "sha256": "",
+      "dependencies": {}
+    }
+  },
+  "latest": "1.0.0"
+}
