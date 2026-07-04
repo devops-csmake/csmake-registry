@@ -1,0 +1,33 @@
+{
+  "name": "csmake-packaging",
+  "description": "Packaging modules for csmake: RPM, Homebrew formula/bottle/cask, macOS .pkg, Python wheel, zip, and Debian helpers",
+  "provides_modules": [
+    "AddPackageScript",
+    "ApplePackage",
+    "CSUPackage",
+    "CreateSymlinks",
+    "CsmakeModulePackager",
+    "DebianLintianOverrides",
+    "HomebrewBottle",
+    "HomebrewCask",
+    "HomebrewFormula",
+    "IdentifyConfFilesDebian",
+    "IdentifyShlibsDebian",
+    "ModifyRpathForPackaging",
+    "PackagerAspect",
+    "PythonPackage",
+    "RpmPackage",
+    "StripSymbolsForPackaging",
+    "UndefineRpathForPackaging",
+    "WheelPackage",
+    "ZipPackager"
+  ],
+  "versions": {
+    "1.1.5": {
+      "url": "https://github.com/devops-csmake/csmake-packaging/releases/download/v1.1.5/csmake-packaging-1.1.5.csm",
+      "sha256": "",
+      "dependencies": {}
+    }
+  },
+  "latest": "1.1.5"
+}

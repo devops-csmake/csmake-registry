@@ -1,0 +1,32 @@
+{
+  "name": "csmake-swak",
+  "description": "Swiss-army-knife modules for csmake: signatures, environment control, flow control, and versioning helpers",
+  "provides_modules": [
+    "AsciiGPGSignature",
+    "AssertFails",
+    "AssertStringContains",
+    "ChrootShell",
+    "ClearTemporalVersioning",
+    "EnvironmentCapture",
+    "EnvironmentConditional",
+    "InsecureSignature",
+    "LockSection",
+    "SectionOnlyOnce",
+    "Signature",
+    "SkipIfFileExists",
+    "SkipIfFileNotExist",
+    "SkipSection",
+    "SkipUnlessEqual",
+    "TemporalVersioning",
+    "TemporaryFileHack",
+    "WgetPicker"
+  ],
+  "versions": {
+    "1.1.15": {
+      "url": "https://github.com/devops-csmake/csmake-swak/releases/download/v1.1.15/csmake-swak-1.1.15.csm",
+      "sha256": "",
+      "dependencies": {}
+    }
+  },
+  "latest": "1.1.15"
+}
