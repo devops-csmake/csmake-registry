@@ -1,0 +1,15 @@
+# Registration namespace gate.
+#
+# Each package's index file is owned by whoever registered that name.  A
+# package's FIRST PR (creating index/<name>.json) needs approval from a
+# repo maintainer regardless of this file -- that's the actual namespace
+# gate, enforced by branch protection, not by CODEOWNERS.  Once a package
+# exists here, CODEOWNERS controls who can approve *subsequent* version
+# PRs to it, so an owner can publish new versions without waiting on a
+# maintainer every time.
+#
+# Add one line per package when you register it:
+#   index/<name>.json  @your-github-handle
+
+index/csmake-swak.json        @autumnpat
+index/csmake-packaging.json   @autumnpat
