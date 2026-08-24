@@ -1,0 +1,40 @@
+name: Validate index
+
+# Gates every PR that touches index/*.json: each changed entry's artifact
+# must download, its sha256 must match, and provides_modules must match
+# what's actually in the artifact. See scripts/validate_index_entry.py and
+# the "pithy" registration flow in
+# https://github.com/devops-csmake/csmake/blob/master/docs/MODULE_ECOSYSTEM_DESIGN.md
+#
+# Combined with CODEOWNERS (requiring maintainer approval on a package's
+# first PR, i.e. the namespace gate) this is the whole registration
+# workflow: subsequent version PRs from the file's own owner can automerge
+# once this check is green.
+
+on:
+  pull_request:
+    paths:
+      - 'index/*.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine changed index files
+        id: changed
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          head="${{ github.event.pull_request.head.sha }}"
+          files=$(git diff --name-only "$base" "$head" -- 'index/*.json')
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Validate changed entries
+        if: steps.changed.outputs.files != ''
+        run: |
+          python3 scripts/validate_index_entry.py ${{ steps.changed.outputs.files }}
